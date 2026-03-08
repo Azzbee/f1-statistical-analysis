@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CentraleSupélec MUN 2025 - Sponsorship Dossier</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-page {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/><circle cx="30" cy="30" r="20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.3"/><circle cx="70" cy="70" r="15" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.3"/></svg>') center/300px;
+            opacity: 0.3;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            font-size: 14px;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .cover-title {
+            font-family: 'Merriweather', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            z-index: 2;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cover-subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .cover-slogan {
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 40px;
+            color: #ffd700;
+            z-index: 2;
+            position: relative;
+        }
+
+        .cover-details {
+            font-size: 16px;
+            font-weight: 400;
+            z-index: 2;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Merriweather', serif;
+            color: #1e3a8a;
+            font-size: 32px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #1e40af;
+            font-size: 24px;
+            margin: 30px 0 20px 0;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 14px;
+        }
+
+        .quote {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 60px;
+            color: #3b82f6;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sponsorship-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .sponsorship-table th {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .sponsorship-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .sponsorship-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .tier-bronze { border-left: 5px solid #cd7f32; }
+        .tier-silver { border-left: 5px solid #c0c0c0; }
+        .tier-gold { border-left: 5px solid #ffd700; }
+        .tier-platinum { border-left: 5px solid #e5e4e2; }
+
+        .benefits-list {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .benefits-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .qr-placeholder {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .back-cover {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #1e3a8a 100%);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .back-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10 L60 40 L90 40 L68 58 L78 88 L50 70 L22 88 L32 58 L10 40 L40 40 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>') center/200px;
+            opacity: 0.2;
+        }
+
+        .thank-you {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .inspiration-quote {
+            font-size: 20px;
+            font-style: italic;
+            margin: 30px 0;
+            max-width: 600px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .school-info {
+            margin-top: 40px;
+            font-size: 14px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd700 0%, #ffd700 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.3em;
+            background-position: 0 88%;
+            padding: 0 4px;
+        }
+
+        .un-blue { color: #1e3a8a; }
+        .un-gold { color: #ffd700; }
+
+        @media print {
+            body { margin: 0; }
+            .page { 
+                box-shadow: none; 
+                margin-bottom: 0;
+                page-break-after: always;
+            }
+            .page:last-child { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="page cover-page">
+        <div class="logo-placeholder">
+            CentraleSupélec<br>MUN Logo
+        </div>
+        <h1 class="cover-title">CentraleSupélec MUN 2025</h1>
+        <div class="cover-subtitle">Sponsorship Dossier</div>
+        <div class="cover-slogan">"Empowering Future Diplomats"</div>
+        <div class="cover-details">
+            <strong>Spring 2025</strong><br>
+            CentraleSupélec, Paris-Saclay Campus
+        </div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="page">
+        <h1>Introduction</h1>
+        
+        <p>Model United Nations (MUN) represents one of the most prestigious and impactful educational simulations worldwide, bringing together tomorrow's leaders to tackle today's most pressing global challenges. At <strong class="highlight">CentraleSupélec MUN 2025</strong>, we continue this proud tradition of diplomatic excellence, academic rigor, and international collaboration.</p>
+
+        <p>As one of France's most distinguished engineering institutions, CentraleSupélec has cultivated a reputation for producing innovative leaders who shape our world. Our Model United Nations conference embodies these same values, providing a platform where <span class="un-blue">academic excellence meets diplomatic engagement</span>, where students from diverse backgrounds unite to explore solutions for humanity's greatest challenges.</p>
+
+        <p>This year's conference promises to be our most ambitious yet, welcoming over 150 delegates from prestigious universities across Europe and beyond. Through rigorous committee simulations, diplomatic negotiations, and cross-cultural dialogue, participants will develop the critical thinking, public speaking, and leadership skills essential for success in our interconnected world.</p>
+
+        <div class="quote">
+            <p>"CentraleSupélec MUN represents more than just a simulation—it's a laboratory for the future of international cooperation. Here, we're not just modeling the United Nations; we're preparing the next generation of global leaders who will shape it."</p>
+            <cite>— Emma Laurent, Secretary-General, CentraleSupélec MUN 2025</cite>
+        </div>
+
+        <p>By partnering with CentraleSupélec MUN, your organization joins a community committed to <strong>educational excellence</strong>, <strong>international understanding</strong>, and <strong>youth empowerment</strong>. Together, we're building bridges between nations, cultures, and ideas—one delegate at a time.</p>
+    </div>
+
+    <!-- About Us -->
+    <div class="page">
+        <h1>About Us</h1>
+
+        <h2>CentraleSupélec: Excellence in Education</h2>
+        <p>CentraleSupélec stands as one of France's most prestigious Grandes Écoles, consistently ranked among the top engineering institutions globally. Born from the merger of École Centrale Paris and Supélec in 2015, our institution combines over 180 years of educational excellence with cutting-edge research and innovation.</p>
+
+        <p>With campuses in Paris-Saclay, Metz, and Rennes, CentraleSupélec educates 4,500 students annually, including international students from over 50 countries. Our graduates lead major corporations, startups, research institutions, and public organizations worldwide, forming an influential network of <span class="highlight">15,000+ alumni</span> across six continents.</p>
+
+        <h2>Our MUN Legacy</h2>
+        <p>The CentraleSupélec MUN Society was founded in 2018 with a vision to extend our institution's commitment to global leadership beyond the realms of science and technology. What began as a student initiative has evolved into one of France's most respected university-level MUN conferences.</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">6</span>
+                <span class="stat-label">Years of Excellence</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">800+</span>
+                <span class="stat-label">Alumni Delegates</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">25+</span>
+                <span class="stat-label">Partner Universities</span>
+            </div>
+        </div>
+
+        <h2>Past Achievements</h2>
+        <p>Our previous editions have consistently attracted delegates from prestigious institutions including Sciences Po, HEC Paris, École Polytechnique, INSEAD, and leading European universities. We've successfully hosted committees addressing climate change, cybersecurity, global health, and sustainable development, earning recognition from the French Ministry of Education and international MUN organizations.</p>
+
+        <p>Notable partnerships include collaborations with the United Nations Association of France, UNESCO, and various diplomatic missions in Paris, enhancing the authenticity and impact of our simulations.</p>
+    </div>
+
+    <!-- This Year's Edition -->
+    <div class="page">
+        <h1>This Year's Edition</h1>
+
+        <h2>Theme: "Multilateralism in a Changing World"</h2>
+        <p>CentraleSupélec MUN 2025 takes place from <strong>March 28-30, 2025</strong>, addressing one of the most critical questions of our era: How can international cooperation evolve to meet 21st-century challenges? As global power dynamics shift and new transnational issues emerge, the need for innovative multilateral solutions has never been more urgent.</p>
+
+        <h2>Conference Scope</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">150+</span>
+                <span class="stat-label">International Delegates</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">6</span>
+                <span class="stat-label">Specialized Committees</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">20+</span>
+                <span class="stat-label">Countries Represented</span>
+            </div>
+        </div>
+
+        <h2>Committee Simulations</h2>
+        <p>Our carefully selected committees reflect the most pressing contemporary challenges:</p>
+
+        <h3>🛡️ United Nations Security Council (UNSC)</h3>
+        <p><em>Topic:</em> "Addressing Cyber Warfare and Digital Sovereignty in International Law"</p>
+
+        <h3>🌍 World Health Organization (WHO)</h3>
+        <p><em>Topic:</em> "Strengthening Global Health Systems for Future Pandemic Preparedness"</p>
+
+        <h3>🌱 UN Framework Convention on Climate Change (COP29 Follow-up)</h3>
+        <p><em>Topic:</em> "Implementing Just Transition Mechanisms for Net-Zero Economies"</p>
+
+        <h3>💼 UN Commission on International Trade Law (UNCITRAL)</h3>
+        <p><em>Topic:</em> "Regulating Cross-Border Digital Commerce and Cryptocurrency"</p>
+
+        <h3>🏛️ UNESCO Executive Board</h3>
+        <p><em>Topic:</em> "Protecting Cultural Heritage in Conflict Zones and Climate-Affected Areas"</p>
+
+        <h3>⚖️ International Court of Justice (ICJ)</h3>
+        <p><em>Case:</em> "Maritime Boundaries and Climate Change: Legal Implications for Rising Sea Levels"</p>
+
+        <h2>Distinguished Speakers & Partners</h2>
+        <p>We're proud to welcome keynote speakers from the French Ministry of Foreign Affairs, UN agencies, and leading think tanks. Confirmed partnerships include the Paris Peace Forum, Institut Montaigne, and the French Institute of International Relations (IFRI).</p>
+    </div>
+
+    <!-- Mission & Impact -->
+    <div class="page">
+        <h1>Our Mission & Impact</h1>
+
+        <h2>Educational Excellence</h2>
+        <p>CentraleSupélec MUN transcends traditional academic boundaries, offering participants a transformative educational experience that develops critical 21st-century skills:</p>
+
+        <div class="benefits-list">
+            <ul>
+                <li><strong>Diplomatic Negotiation:</strong> Master the art of consensus-building and multilateral dialogue</li>
+                <li><strong>Public Speaking & Debate:</strong> Develop confident communication skills in multicultural settings</li>
+                <li><strong>Critical Analysis:</strong> Examine complex global issues through multiple perspectives</li>
+                <li><strong>Leadership & Teamwork:</strong> Lead delegations and collaborate across cultural divides</li>
+                <li><strong>Research Excellence:</strong> Conduct in-depth policy research on contemporary challenges</li>
+                <li><strong>Cultural Intelligence:</strong> Navigate diverse international environments with sensitivity and insight</li>
+            </ul>
+        </div>
+
+        <h2>Societal Impact</h2>
+        <p>Our conference directly contributes to several United Nations Sustainable Development Goals, creating tangible positive impact:</p>
+
+        <h3>🎓 SDG 4: Quality Education</h3>
+        <p>We provide exceptional educational opportunities to students regardless of background, offering needs-based scholarships and accessibility support to ensure diverse participation.</p>
+
+        <h3>🤝 SDG 16: Peace, Justice & Strong Institutions</h3>
+        <p>By simulating international institutions and diplomatic processes, we strengthen understanding of global governance and peaceful conflict resolution.</p>
+
+        <h3>🌐 SDG 17: Partnerships for the Goals</h3>
+        <p>Our conference builds lasting networks between future leaders, fostering the international cooperation essential for addressing global challenges.</p>
+
+        <h2>Alumni Success Stories</h2>
+        <p>CentraleSupélec MUN alumni have gone on to influential roles in international organizations, diplomatic services, multinational corporations, and NGOs. Many credit their MUN experience as pivotal in developing the skills and networks that launched their global careers.</p>
+
+        <div class="quote">
+            <p>"Participating in CentraleSupélec MUN fundamentally changed how I approach complex problems. The skills I developed in diplomatic negotiation and cross-cultural communication have been invaluable throughout my career at the European Commission."</p>
+            <cite>— Marie Dubois, CentraleSupélec MUN 2020 Alumni, Policy Officer at European Commission</cite>
+        </div>
+    </div>
+
+    <!-- Why Sponsor Us -->
+    <div class="page">
+        <h1>Why Sponsor CentraleSupélec MUN?</h1>
+
+        <h2>Access to Europe's Brightest Minds</h2>
+        <p>Your organization gains direct access to over 150 exceptional students from Europe's most prestigious institutions. These aren't just any students—they're future leaders, entrepreneurs, and innovators who will shape tomorrow's world. Many of our delegates are enrolled in programs ranked among the global top 50, representing the crème de la crème of European higher education.</p>
+
+        <h2>The Grandes Écoles Network Advantage</h2>
+        <p>CentraleSupélec belongs to France's exclusive Grandes Écoles system, whose alumni networks consistently rank among the world's most influential. By sponsoring our conference, you connect with students who will join the ranks of:</p>
+
+        <div class="benefits-list">
+            <ul>
+                <li>Fortune 500 CEOs and C-suite executives</li>
+                <li>Leading entrepreneurs and startup founders</li>
+                <li>Senior government officials and diplomats</li>
+                <li>Renowned researchers and academic leaders</li>
+                <li>Influential consultants and investment professionals</li>
+            </ul>
+        </div>
+
+        <h2>International Reach & Diversity</h2>
+        <p>Our delegates represent over 20 nationalities, offering unparalleled access to emerging global talent. With students from top institutions across Europe, North America, and beyond, sponsoring CentraleSupélec MUN means engaging with truly international perspectives and networks.</p>
+
+        <h2>Comprehensive Brand Visibility</h2>
+        <p>We offer extensive branding opportunities across multiple channels:</p>
+
+        <h3>📱 Digital Presence</h3>
+        <p>Social media campaigns reaching 10,000+ followers across LinkedIn, Instagram, and Facebook, plus dedicated sponsor features on our website.</p>
+
+        <h3>🎯 Event Marketing</h3>
+        <p>Logo placement on conference materials, banners, delegate kits, lanyards, and digital presentations viewed by all participants.</p>
+
+        <h3>🎤 Speaking Opportunities</h3>
+        <p>Higher-tier sponsors can address delegates during our Opening Ceremony, position papers distribution, or host networking sessions.</p>
+
+        <h2>Corporate Social Responsibility Alignment</h2>
+        <p>Sponsoring our conference demonstrates your organization's commitment to:</p>
+        <ul style="margin-left: 20px;">
+            <li><strong>Education & Youth Development:</strong> Supporting next-generation leaders</li>
+            <li><strong>International Cooperation:</strong> Advancing global understanding and diplomacy</li>
+            <li><strong>Diversity & Inclusion:</strong> Promoting cross-cultural dialogue and accessibility</li>
+            <li><strong>Sustainable Development:</strong> Addressing global challenges through youth engagement</li>
+        </ul>
+    </div>
+
+    <!-- Sponsorship Tiers -->
+    <div class="page">
+        <h1>Sponsorship Opportunities</h1>
+
+        <table class="sponsorship-table">
+            <thead>
+                <tr>
+                    <th>Tier</th>
+                    <th>Investment</th>
+                    <th>Key Benefits</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="tier-bronze">
+                    <td><strong>🥉 Bronze Partner</strong></td>
+                    <td><strong>€500+</strong></td>
+                    <td>
+                        • Logo on conference brochure & website<br>
+                        • Social media recognition<br>
+                        • Digital delegate list access<br>
+                        • Thank you mention in Opening Ceremony
+                    </td>
+                </tr>
+                <tr class="tier-silver">
+                    <td><strong>🥈 Silver Partner</strong></td>
+                    <td><strong>€1,500+</strong></td>
+                    <td>
+                        • All Bronze benefits<br>
+                        • Logo on conference roll-ups & signage<br>
+                        • Branded items in delegate welcome kit<br>
+                        • Logo on delegate badges/lanyards<br>
+                        • Access to networking coffee break
+                    </td>
+                </tr>
+                <tr class="tier-gold">
+                    <td><strong>🥇 Gold Partner</strong></td>
+                    <td><strong>€3,000+</strong></td>
+                    <td>
+                        • All Silver benefits<br>
+                        • 5-minute speaking slot at Opening Ceremony<br>
+                        • Dedicated exhibition booth space<br>
+                        • Logo on all committee nameplates<br>
+                        • Sponsored networking lunch<br>
+                        • Direct recruitment access
+                    </td>
+                </tr>
+                <tr class="tier-platinum">
+                    <td><strong>💎 Platinum Partner</strong></td>
+                    <td><strong>€5,000+</strong></td>
+                    <td>
+                        • All Gold benefits<br>
+                        • Co-branding on main conference visuals<br>
+                        • Featured sponsor status in all communications<br>
+                        • 15-minute keynote opportunity<br>
+                        • VIP reception invitation<br>
+                        • Custom partnership opportunities<br>
+                        • Year-round collaboration possibilities
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>In-Kind Sponsorship Opportunities</h2>
+        <p>We welcome in-kind contributions that enhance the delegate experience while providing equivalent-tier recognition and benefits:</p>
+
+        <div class="benefits-list">
+            <ul>
+                <li><strong>Printing & Materials:</strong> Conference booklets, certificates, signage (Value: €800-2,000)</li>
+                <li><strong>Catering Services:</strong> Coffee breaks, networking lunch, gala dinner (Value: €1,200-4,000)</li>
+                <li><strong>Technology Support:</strong> Audio-visual equipment, live streaming, app development (Value: €1,000-3,500)</li>
+                <li><strong>Delegate Merchandise:</strong> Branded notebooks, pens, bags, or tech accessories (Value: €600-1,800)</li>
+                <li><strong>Transportation:</strong> Shuttle services, public transport passes (Value: €500-1,500)</li>
+                <li><strong>Accommodation:</strong> Delegate housing or venue partnerships (Value: €2,000-5,000+)</li>
+            </ul>
+        </div>
+
+        <p><em>All in-kind contributions are valued fairly and receive corresponding recognition and benefits according to our sponsorship tiers.</em></p>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="page">
+        <div class="contact-section">
+            <h2 style="color: white; margin-bottom: 20px;">Partner With Us Today</h2>
+            <p style="font-size: 16px; margin-bottom: 30px;">Ready to join CentraleSupélec MUN 2025 as a valued sponsor? Our dedicated sponsorship team is here to create a partnership that meets your organization's specific goals and objectives.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📧 Primary Contact</h3>
+                    <p><strong>Léa Martineau</strong><br>
+                    Sponsorship Director<br>
+                    lea.martineau@student.centralesupelec.fr<br>
+                    +33 6 12 34 56 78</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>🌐 Digital Presence</h3>
+                    <p><strong>Website:</strong> centralesupelec-mun.org<br>
+                    <strong>LinkedIn:</strong> CentraleSupélec MUN<br>
+                    <strong>Instagram:</strong> @centralesupelec_mun<br>
+                    <strong>Email:</strong> sponsors@centralesupelec-mun.org</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>⚡ Quick Response</h3>
+                    <p>We typically respond to sponsorship inquiries within 24 hours. For urgent requests or custom partnership discussions, please call our sponsorship hotline directly.</p>
+                </div>
+            </div>
+            
+            <div class="qr-placeholder">
+                QR Code:<br>Conference<br>Media Kit
+            </div>
+            
+            <p style="font-size: 14px; margin-top: 20px;"><em>Scan the QR code above to access our digital media kit with high-resolution logos, past event photos, and additional partnership materials.</em></p>
+        </div>
+
+        <h2>Next Steps</h2>
+        <p>Partnering with CentraleSupélec MUN is simple and straightforward:</p>
+        
+        <div style="background: #f1f5f9; padding: 25px; border-radius: 10px; margin: 20px 0;">
+            <h3 style="color: #1e3a8a; margin-bottom: 15px;">Partnership Process</h3>
+            <p><strong>1. Initial Contact:</strong> Reach out via email or phone to discuss your organization's goals and interests.</p>
+            <p><strong>2. Customized Proposal:</strong> We'll create a tailored partnership package that maximizes value for your specific objectives.</p>
+            <p><strong>3. Agreement & Planning:</strong> Once terms are agreed, we'll work closely with your team to ensure seamless integration and maximum impact.</p>
+            <p><strong>4. Execution & Results:</strong> We handle all logistics while providing regular updates and post-event impact reports.</p>
+        </div>
+
+        <h2>Why Act Now?</h2>
+        <p>Early sponsors benefit from:</p>
+        <ul style="margin-left: 20px;">
+            <li><strong>Maximum Visibility:</strong> Earlier confirmation means more prominent placement in all materials</li>
+            <li><strong>Better Integration:</strong> More time to customize partnership elements and speaking opportunities</li>
+            <li><strong>Network Access:</strong> Early involvement in planning provides additional networking opportunities</li>
+            <li><strong>Limited Availability:</strong> Premium sponsorship slots are limited and allocated on a first-come basis</li>
+        </ul>
+    </div>
+
+    <!-- Back Cover -->
+    <div class="page back-cover">
+        <div class="thank-you">Thank You</div>
+        
+        <div class="inspiration-quote">
+            "The best way to find yourself is to lose yourself in the service of others. At CentraleSupélec MUN, we're not just simulating diplomacy—we're cultivating the global leaders who will build a better tomorrow."
+        </div>
+        
+        <div style="margin: 40px 0;">
+            <div class="logo-placeholder" style="margin: 0 auto 30px auto;">
+                CentraleSupélec<br>Logo
+            </div>
+            
+            <div class="school-info">
+                <strong>CentraleSupélec</strong><br>
+                3 Rue Joliot Curie<br>
+                91190 Gif-sur-Yvette, France<br>
+                <br>
+                Paris-Saclay Campus<br>
+                www.centralesupelec.fr
+            </div>
+        </div>
+        
+        <div style="margin-top: 50px; font-size: 14px; opacity: 0.9; z-index: 2; position: relative;">
+            <em>Together, we're shaping the future of international cooperation.</em>
+        </div>
+    </div>
+
+    <style>
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            
+            body {
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+            
+            .page {
+                page-break-inside: avoid;
+                page-break-after: always;
+            }
+            
+            .page:last-child {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</body>
+</html>

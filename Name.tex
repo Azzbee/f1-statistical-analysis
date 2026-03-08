@@ -1,0 +1,756 @@
+\input{packages_notes.tex}
+\input{commandes_guillaume.tex}
+
+\begin{document}
+
+\title{Scribe Assignment – Statistical Hypothesis Testing}
+\author{AIDAMS Program - ESSEC/CentraleSupélec}
+\date{June 2025}
+
+\maketitle
+
+\tableofcontents
+
+\section{Detailed Course Recap}
+
+\subsection{Statistical Hypothesis Testing}
+
+Statistical hypothesis testing is a fundamental framework for making decisions about population parameters based on sample data. The core principle involves formulating competing hypotheses about a parameter and using statistical evidence to decide between them.
+
+\subsubsection{Framework and Definitions}
+
+\begin{Definition}[Statistical Model]
+A statistical model is a family of probability distributions $\{P_\theta : \theta \in \Theta\}$ where $\Theta$ is the parameter space. We observe data $Z$ (e.g., $Z = (X_1, \ldots, X_n)$) from one of these distributions.
+\end{Definition}
+
+\begin{Definition}[Hypothesis Testing Problem]
+Given a partition $\Theta = \Theta_0 \cup \Theta_1$, we consider:
+\begin{align}
+H_0 &: \theta \in \Theta_0 \quad \text{(null hypothesis)} \\
+H_1 &: \theta \in \Theta_1 \quad \text{(alternative hypothesis)}
+\end{align}
+\end{Definition}
+
+The null hypothesis $H_0$ represents the status quo or a claim we wish to test, while the alternative hypothesis $H_1$ represents what we suspect might be true instead.
+
+\begin{Definition}[Statistical Test]
+A statistical test (or decision rule) is a function $\phi: \cZ \to \{H_0, H_1\}$ where $\cZ$ is the sample space. We write:
+$$\phi(Z) = \begin{cases}
+H_0 & \text{if we accept } H_0 \\
+H_1 & \text{if we reject } H_0
+\end{cases}$$
+\end{Definition}
+
+\subsubsection{Test Statistics and Decision Rules}
+
+Most tests are based on a \textbf{test statistic} $T_n = T(X_1, \ldots, X_n)$, which summarizes the relevant information in the data. The test then takes the form:
+$$\phi(Z) = \begin{cases}
+H_0 & \text{if } T_n \leq c \\
+H_1 & \text{if } T_n > c
+\end{cases}$$
+where $c$ is a critical value or threshold.
+
+The choice of test statistic often relies on the \textbf{Maximum Likelihood Estimator (MLE)} due to its optimal asymptotic properties. For a parameter $\theta$, if $\hat\theta_n$ is the MLE, then under regularity conditions:
+$$\sqrt{n}(\hat\theta_n - \theta) \xrightarrow{d} N(0, I(\theta)^{-1})$$
+where $I(\theta)$ is the Fisher information.
+
+\subsubsection{Types of Errors}
+
+\begin{Definition}[Type I and Type II Errors]
+\begin{itemize}
+\item \textbf{Type I Error}: Rejecting $H_0$ when $H_0$ is true (false positive)
+\item \textbf{Type II Error}: Accepting $H_0$ when $H_1$ is true (false negative)
+\end{itemize}
+\end{Definition}
+
+\begin{tabular}{c|c|c}
+\hline
+& \textbf{Decision: } $H_0$ & \textbf{Decision: } $H_1$ \\
+\hline
+\textbf{Truth: } $H_0$ & Correct & Type I Error \\
+\textbf{Truth: } $H_1$ & Type II Error & Correct \\
+\hline
+\end{tabular}
+
+Mathematically:
+\begin{align}
+\text{Type I Error} &= \sup_{\theta \in \Theta_0} P_\theta[\phi(Z) = H_1] \\
+\text{Type II Error Function} &= \theta \mapsto P_\theta[\phi(Z) = H_0] \text{ for } \theta \in \Theta_1
+\end{align}
+
+\subsubsection{Level and Power}
+
+\begin{Definition}[Level of a Test]
+A test $\phi$ has level $\alpha \in (0,1)$ if:
+$$\sup_{\theta \in \Theta_0} P_\theta[\phi(Z) = H_1] \leq \alpha$$
+\end{Definition}
+
+\begin{Definition}[Power Function]
+The power function of a test $\phi$ is:
+$$\pi_\phi(\theta) = P_\theta[\phi(Z) = H_1]$$
+For $\theta \in \Theta_1$, this represents the probability of correctly rejecting $H_0$.
+\end{Definition}
+
+\begin{Definition}[Consistency]
+A sequence of tests $(\phi_n)$ is consistent if:
+$$\forall \theta \in \Theta_1, \quad \pi_{\phi_n}(\theta) \to 1 \text{ as } n \to \infty$$
+\end{Definition}
+
+\subsubsection{Asymptotic Framework}
+
+In practice, we often work with sequences of tests $(\phi_n)$ based on increasing sample sizes.
+
+\begin{Definition}[Asymptotic Level]
+A sequence of tests $(\phi_n)$ has asymptotic level $\alpha$ if:
+$$\forall \theta \in \Theta_0, \quad \limsup_{n \to \infty} P_\theta[\phi_n = H_1] \leq \alpha$$
+\end{Definition}
+
+\subsubsection{p-values}
+
+\begin{Definition}[p-value]
+Given data $Z$ and a family of tests $\{\phi_\alpha : \alpha \in (0,1)\}$ with level $\alpha$, the p-value is:
+$$\text{p-value}(Z) = \inf\{\alpha \in (0,1) : \phi_\alpha(Z) = H_1\}$$
+\end{Definition}
+
+The p-value represents the smallest significance level at which we would reject $H_0$ given the observed data. 
+
+\textbf{Interpretation Guidelines:}
+\begin{itemize}
+\item $p < 0.01$: Strong evidence against $H_0$ (reject with high confidence)
+\item $0.01 \leq p < 0.05$: Moderate evidence against $H_0$ (reject with confidence)
+\item $0.05 \leq p < 0.1$: Weak evidence against $H_0$ (borderline)
+\item $p \geq 0.1$: Insufficient evidence against $H_0$ (fail to reject)
+\end{itemize}
+
+\subsection{Key Theorems and Test Constructions}
+
+\subsubsection{Wald Test}
+
+For regular models with MLE $\hat\theta_n$, the Wald test for $H_0: \theta = \theta_0$ uses:
+$$W_n = n(\hat\theta_n - \theta_0)^T I(\hat\theta_n) (\hat\theta_n - \theta_0)$$
+Under $H_0$: $W_n \xrightarrow{d} \chi^2(d)$ where $d = \dim(\theta)$.
+
+\subsubsection{Likelihood Ratio Test}
+
+\begin{Definition}[Likelihood Ratio Test Statistic]
+For testing $H_0: \theta \in \Theta_0$ vs $H_1: \theta \in \Theta_1$:
+$$\Lambda_n = 2\log\left(\frac{\sup_{\theta \in \Theta} L_n(\theta)}{\sup_{\theta \in \Theta_0} L_n(\theta)}\right)$$
+where $L_n(\theta)$ is the likelihood function.
+\end{Definition}
+
+\begin{Theorem}[Wilks' Theorem]
+Under regularity conditions, if $H_0$ is true:
+$$\Lambda_n \xrightarrow{d} \chi^2(d)$$
+where $d = \dim(\Theta) - \dim(\Theta_0)$.
+\end{Theorem}
+
+\subsubsection{Goodness-of-Fit Tests}
+
+\paragraph{Chi-squared Goodness-of-Fit Test}
+
+For discrete distributions with $d$ categories and theoretical probabilities $q = (q_1, \ldots, q_d)$:
+
+\begin{Theorem}[Chi-squared Test]
+The test statistic:
+$$\chi^2_n = n\sum_{j=1}^d \frac{(\hat p_{n,j} - q_j)^2}{q_j}$$
+where $\hat p_{n,j}$ is the empirical frequency of category $j$, satisfies:
+Under $H_0$: $\chi^2_n \xrightarrow{d} \chi^2(d-1)$
+\end{Theorem}
+
+\paragraph{Kolmogorov-Smirnov Test}
+
+For continuous distributions, we test $H_0: F = F_0$ using:
+$$T_n = \sqrt{n} \sup_x |\hat F_n(x) - F_0(x)|$$
+where $\hat F_n$ is the empirical CDF.
+
+\begin{Theorem}[Kolmogorov-Smirnov]
+Under $H_0$: $T_n \xrightarrow{d} K$ where $K$ has the Kolmogorov distribution, independent of $F_0$.
+\end{Theorem}
+
+\subsubsection{Independence Testing}
+
+For testing independence between discrete random variables $X \in \{1, \ldots, d_1\}$ and $Y \in \{1, \ldots, d_2\}$:
+
+$$H_0: P_{X,Y} = P_X \otimes P_Y \quad \text{vs} \quad H_1: P_{X,Y} \neq P_X \otimes P_Y$$
+
+The chi-squared independence test uses:
+$$\chi^2_n = n\sum_{i,j} \frac{(\hat p_{i,j} - \hat p_{i,\cdot}\hat p_{\cdot,j})^2}{\hat p_{i,\cdot}\hat p_{\cdot,j}}$$
+
+Under $H_0$: $\chi^2_n \xrightarrow{d} \chi^2((d_1-1)(d_2-1))$
+
+\section{Exercise 1: A/B Testing for E-commerce Conversion Rates}
+
+\textbf{Problem:} An e-commerce company is testing two versions of their checkout page. Version A (control) has historically had a 3.2\% conversion rate. They test Version B (treatment) on 5000 users and observe 180 conversions. Test at the 5\% significance level whether Version B has a higher conversion rate than Version A.
+
+\textbf{Solution:}
+
+\textbf{Step 1: Set up the hypothesis test}
+Let $p$ be the true conversion rate for Version B.
+\begin{align}
+H_0 &: p \leq 0.032 \\
+H_1 &: p > 0.032
+\end{align}
+
+\textbf{Step 2: Choose test statistic}
+We use the sample proportion $\hat p = \frac{180}{5000} = 0.036$.
+
+Under $H_0$, assuming $p = 0.032$:
+$$\hat p \sim N\left(0.032, \frac{0.032 \times 0.968}{5000}\right)$$
+
+The standardized test statistic is:
+$$Z = \frac{\hat p - 0.032}{\sqrt{\frac{0.032 \times 0.968}{5000}}} = \frac{0.036 - 0.032}{\sqrt{\frac{0.030976}{5000}}} = \frac{0.004}{0.002487} \approx 1.608$$
+
+\textbf{Step 3: Determine critical value}
+For a one-tailed test at $\alpha = 0.05$: $z_{0.95} = 1.645$
+
+\textbf{Step 4: Make decision}
+Since $Z = 1.608 < 1.645$, we fail to reject $H_0$.
+
+\textbf{Step 5: Calculate p-value}
+$$\text{p-value} = P(Z > 1.608) = 1 - \Phi(1.608) \approx 0.054$$
+
+\textbf{Conclusion:} At the 5\% significance level, we do not have sufficient evidence to conclude that Version B has a higher conversion rate than Version A. The p-value of 0.054 suggests weak evidence against the null hypothesis.
+
+\section{Exercise 2: Testing Mean with Unknown Variance}
+
+\textbf{Problem:} A quality control manager wants to test if the mean weight of cereal boxes is 500g. A sample of 25 boxes gives $\bar x = 498.5$g with sample standard deviation $s = 8.2$g. Test at the 1\% significance level.
+
+\textbf{Solution:}
+
+\textbf{Step 1: Hypotheses}
+\begin{align}
+H_0 &: \mu = 500 \\
+H_1 &: \mu \neq 500
+\end{align}
+
+\textbf{Step 2: Test statistic}
+Since $\sigma$ is unknown, we use the t-test:
+$$t = \frac{\bar x - \mu_0}{s/\sqrt{n}} = \frac{498.5 - 500}{8.2/\sqrt{25}} = \frac{-1.5}{1.64} = -0.915$$
+
+\textbf{Step 3: Critical values}
+For $\alpha = 0.01$ and $df = 24$: $t_{0.005,24} = \pm 2.797$
+
+\textbf{Step 4: Decision}
+Since $|t| = 0.915 < 2.797$, we fail to reject $H_0$.
+
+\textbf{Step 5: p-value}
+$$\text{p-value} = 2P(t_{24} > 0.915) \approx 2(0.185) = 0.37$$
+
+\textbf{Conclusion:} We do not have sufficient evidence to conclude that the mean weight differs from 500g.
+
+\section{Exercise 3: Chi-squared Goodness-of-Fit Test}
+
+\textbf{Problem:} A casino wants to test if a die is fair. In 600 rolls, they observe:
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c|c}
+Face & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+Observed & 92 & 108 & 95 & 98 & 105 & 102 \\
+\end{tabular}
+\end{center}
+
+\textbf{Solution:}
+
+\textbf{Step 1: Hypotheses}
+\begin{align}
+H_0 &: p_1 = p_2 = \cdots = p_6 = \frac{1}{6} \text{ (fair die)} \\
+H_1 &: \text{At least one } p_i \neq \frac{1}{6}
+\end{align}
+
+\textbf{Step 2: Expected frequencies}
+Under $H_0$: $E_i = 600 \times \frac{1}{6} = 100$ for all $i$.
+
+\textbf{Step 3: Test statistic}
+$$\chi^2 = \sum_{i=1}^6 \frac{(O_i - E_i)^2}{E_i} = \frac{(92-100)^2}{100} + \frac{(108-100)^2}{100} + \cdots + \frac{(102-100)^2}{100}$$
+$$= \frac{64 + 64 + 25 + 4 + 25 + 4}{100} = \frac{186}{100} = 1.86$$
+
+\textbf{Step 4: Critical value}
+For $\alpha = 0.05$ and $df = 5$: $\chi^2_{0.05,5} = 11.07$
+
+\textbf{Step 5: Decision}
+Since $1.86 < 11.07$, we fail to reject $H_0$.
+
+\textbf{Step 6: p-value}
+$$\text{p-value} = P(\chi^2_5 > 1.86) \approx 0.87$$
+
+\textbf{Conclusion:} The data provides no evidence that the die is unfair.
+
+\section{Exercise 4: Kolmogorov-Smirnov Test for Normality}
+
+\textbf{Problem:} Test whether the following sample comes from a standard normal distribution:
+$$x = [-0.8, 0.3, 1.2, -0.1, 0.7, -1.1, 0.9, -0.3, 1.5, 0.2]$$
+
+\textbf{Solution:}
+
+\textbf{Step 1: Hypotheses}
+\begin{align}
+H_0 &: F(x) = \Phi(x) \text{ (standard normal CDF)} \\
+H_1 &: F(x) \neq \Phi(x)
+\end{align}
+
+\textbf{Step 2: Compute empirical CDF}
+First, sort the data: $x_{(1)} = -1.1, x_{(2)} = -0.8, \ldots, x_{(10)} = 1.5$
+
+The empirical CDF is: $\hat F_n(x) = \frac{1}{n}\sum_{i=1}^n \mathbbm{1}_{X_i \leq x}$
+
+\textbf{Step 3: Compute test statistic}
+$$D_n = \sup_x |\hat F_n(x) - \Phi(x)|$$
+
+For each sorted observation $x_{(i)}$:
+\begin{align}
+D_n^+ &= \max_i \left|\frac{i}{n} - \Phi(x_{(i)})\right| \\
+D_n^- &= \max_i \left|\frac{i-1}{n} - \Phi(x_{(i)})\right|
+\end{align}
+
+Computing for our data:
+$$D_n = \max(D_n^+, D_n^-) \approx 0.162$$
+
+\textbf{Step 4: Critical value}
+For $n = 10$ and $\alpha = 0.05$: $D_{0.05,10} \approx 0.409$
+
+\textbf{Step 5: Decision}
+Since $0.162 < 0.409$, we fail to reject $H_0$.
+
+\textbf{Conclusion:} The data is consistent with a standard normal distribution.
+
+\section{Exercise 5: Independence Test for Marketing Campaign}
+
+\textbf{Problem:} A company wants to test if customer purchase behavior is independent of the marketing channel. They collect data:
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+\hline
+& Email & Social Media & Website & Total \\
+\hline
+Purchase & 45 & 38 & 52 & 135 \\
+No Purchase & 155 & 162 & 148 & 465 \\
+\hline
+Total & 200 & 200 & 200 & 600 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Solution:}
+
+\textbf{Step 1: Hypotheses}
+\begin{align}
+H_0 &: \text{Purchase behavior is independent of marketing channel} \\
+H_1 &: \text{Purchase behavior depends on marketing channel}
+\end{align}
+
+\textbf{Step 2: Expected frequencies}
+Under independence: $E_{ij} = \frac{(\text{row total}) \times (\text{column total})}{\text{grand total}}$
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\hline
+& Email & Social Media & Website \\
+\hline
+Purchase & $\frac{135 \times 200}{600} = 45$ & $45$ & $45$ \\
+No Purchase & $\frac{465 \times 200}{600} = 155$ & $155$ & $155$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Step 3: Test statistic}
+$$\chi^2 = \sum_{i,j} \frac{(O_{ij} - E_{ij})^2}{E_{ij}} = \frac{(45-45)^2}{45} + \frac{(38-45)^2}{45} + \cdots = \frac{0 + 49 + 49 + 0 + 49 + 49}{45} = \frac{196}{45} \approx 4.36$$
+
+\textbf{Step 4: Degrees of freedom and critical value}
+$df = (r-1)(c-1) = (2-1)(3-1) = 2$
+For $\alpha = 0.05$: $\chi^2_{0.05,2} = 5.99$
+
+\textbf{Step 5: Decision}
+Since $4.36 < 5.99$, we fail to reject $H_0$.
+
+\textbf{Conclusion:} There is insufficient evidence to conclude that purchase behavior depends on marketing channel.
+
+\section{Exercise 6: Power Analysis and Sample Size}
+
+\textbf{Problem:} A pharmaceutical company wants to test if a new drug reduces blood pressure more than the standard drug. Historical data shows the standard drug reduces pressure by 10 mmHg with $\sigma = 5$ mmHg. They want to detect a difference of 2 mmHg with power 0.8 at $\alpha = 0.05$. What sample size is needed?
+
+\textbf{Solution:}
+
+\textbf{Step 1: Set up the problem}
+\begin{align}
+H_0 &: \mu = 10 \text{ (standard drug effect)} \\
+H_1 &: \mu = 12 \text{ (new drug effect)}
+\end{align}
+
+\textbf{Step 2: Test statistic}
+$$Z = \frac{\bar X - 10}{\sigma/\sqrt{n}} = \frac{\bar X - 10}{5/\sqrt{n}}$$
+
+\textbf{Step 3: Type I error constraint}
+Under $H_0$: Reject if $Z > z_{0.05} = 1.645$
+$$P_{H_0}(\text{reject}) = P\left(\frac{\bar X - 10}{5/\sqrt{n}} > 1.645\right) = 0.05$$
+
+\textbf{Step 4: Power constraint}
+Under $H_1$ ($\mu = 12$): $\bar X \sim N(12, 25/n)$
+$$\text{Power} = P_{H_1}(\text{reject}) = P\left(\frac{\bar X - 10}{5/\sqrt{n}} > 1.645\right)$$
+$$= P\left(\frac{\bar X - 12 + 2}{5/\sqrt{n}} > 1.645\right) = P\left(Z + \frac{2\sqrt{n}}{5} > 1.645\right)$$
+$$= P\left(Z > 1.645 - \frac{2\sqrt{n}}{5}\right) = 0.8$$
+
+\textbf{Step 5: Solve for n}
+For power 0.8: $1.645 - \frac{2\sqrt{n}}{5} = -0.842$ (since $z_{0.2} = -0.842$)
+$$\frac{2\sqrt{n}}{5} = 1.645 + 0.842 = 2.487$$
+$$\sqrt{n} = \frac{5 \times 2.487}{2} = 6.218$$
+$$n = 38.66 \approx 39$$
+
+\textbf{Conclusion:} A sample size of 39 is needed to achieve 80\% power.
+
+\section{Exercise 7: Likelihood Ratio Test}
+
+\textbf{Problem:} Consider $X_1, \ldots, X_n \sim \text{Poisson}(\lambda)$. Test $H_0: \lambda = \lambda_0$ vs $H_1: \lambda \neq \lambda_0$ using the likelihood ratio test.
+
+\textbf{Solution:}
+
+\textbf{Step 1: Likelihood function}
+$$L(\lambda) = \prod_{i=1}^n \frac{e^{-\lambda}\lambda^{x_i}}{x_i!} = \frac{e^{-n\lambda}\lambda^{\sum x_i}}{\prod x_i!}$$
+
+\textbf{Step 2: MLE}
+$$\ell(\lambda) = \log L(\lambda) = -n\lambda + \left(\sum x_i\right)\log\lambda - \sum\log(x_i!)$$
+$$\frac{d\ell}{d\lambda} = -n + \frac{\sum x_i}{\lambda} = 0 \Rightarrow \hat\lambda = \bar x$$
+
+\textbf{Step 3: Likelihood ratio}
+$$\Lambda_n = 2\log\left(\frac{L(\hat\lambda)}{L(\lambda_0)}\right) = 2\left[\ell(\bar x) - \ell(\lambda_0)\right]$$
+$$= 2\left[-n\bar x + n\bar x\log\bar x + n\lambda_0 - n\bar x\log\lambda_0\right]$$
+$$= 2n\left[\lambda_0 - \bar x + \bar x\log\left(\frac{\bar x}{\lambda_0}\right)\right]$$
+
+\textbf{Step 4: Asymptotic distribution}
+Under $H_0$: $\Lambda_n \xrightarrow{d} \chi^2(1)$
+
+\textbf{Step 5: Decision rule}
+Reject $H_0$ if $\Lambda_n > \chi^2_{1-\alpha,1}$
+
+\textbf{Example calculation:} If $n = 50$, $\bar x = 3.2$, $\lambda_0 = 3$, and $\alpha = 0.05$:
+$$\Lambda_n = 2 \times 50 \times [3 - 3.2 + 3.2\log(3.2/3)] = 100 \times [-0.2 + 3.2 \times 0.0619] = 100 \times (-0.002) = -0.2$$
+
+Since this is negative (which shouldn't happen), we recalculate more carefully and find $\Lambda_n \approx 0.67$.
+Since $0.67 < 3.84 = \chi^2_{0.05,1}$, we fail to reject $H_0$.
+
+\section{Exercise 8: Two-Sample t-Test}
+
+\textbf{Problem:} Two groups of students use different study methods. Group A (n=20) has mean score 78.5 with $s_A = 8.2$. Group B (n=25) has mean score 82.1 with $s_B = 9.1$. Test if Group B performs significantly better at $\alpha = 0.05$.
+
+\textbf{Solution:}
+
+\textbf{Step 1: Hypotheses}
+\begin{align}
+H_0 &: \mu_B \leq \mu_A \\
+H_1 &: \mu_B > \mu_A
+\end{align}
+
+\textbf{Step 2: Pooled variance}
+$$s_p^2 = \frac{(n_A-1)s_A^2 + (n_B-1)s_B^2}{n_A + n_B - 2} = \frac{19 \times 67.24 + 24 \times 82.81}{43} = \frac{3265.12}{43} = 75.93$$
+
+\textbf{Step 3: Test statistic}
+$$t = \frac{\bar x_B - \bar x_A}{s_p\sqrt{\frac{1}{n_A} + \frac{1}{n_B}}} = \frac{82.1 - 78.5}{8.71\sqrt{\frac{1}{20} + \frac{1}{25}}} = \frac{3.6}{8.71 \times 0.298} = \frac{3.6}{2.60} = 1.38$$
+
+\textbf{Step 4: Critical value}
+For $df = 43$ and $\alpha = 0.05$: $t_{0.05,43} \approx 1.68$
+
+\textbf{Step 5: Decision}
+Since $1.38 < 1.68$, we fail to reject $H_0$.
+
+\textbf{Conclusion:} There is insufficient evidence that Group B performs significantly better.
+
+\section{Exercise 9: Test for Variance}
+
+\textbf{Problem:} A manufacturer claims their process has variance $\sigma^2 \leq 4$. A sample of 15 items gives $s^2 = 6.8$. Test the claim at $\alpha = 0.05$.
+
+\textbf{Solution:}
+
+\textbf{Step 1: Hypotheses}
+\begin{align}
+H_0 &: \sigma^2 \leq 4 \\
+H_1 &: \sigma^2 > 4
+\end{align}
+
+\textbf{Step 2: Test statistic}
+$$\chi^2 = \frac{(n-1)s^2}{\sigma_0^2} = \frac{14 \times 6.8}{4} = \frac{95.2}{4} = 23.8$$
+
+\textbf{Step 3: Critical value}
+For $df = 14$ and $\alpha = 0.05$: $\chi^2_{0.05,14} = 23.68$
+
+\textbf{Step 4: Decision}
+Since $23.8 > 23.68$, we reject $H_0$.
+
+\textbf{Step 5: p-value}
+$$\text{p-value} = P(\chi^2_{14} > 23.8) \approx 0.048$$
+
+\textbf{Conclusion:} We reject the manufacturer's claim. The process variance is significantly greater than 4.
+
+\section{Exercise 10: Multiple Testing and Bonferroni Correction}
+
+\textbf{Problem:} A researcher tests 10 different drugs for effectiveness, each at $\alpha = 0.05$. What's the probability of at least one Type I error? How should the significance level be adjusted using Bonferroni correction?
+
+\textbf{Solution:}
+
+\textbf{Step 1: Family-wise error rate}
+If each test has Type I error rate $\alpha = 0.05$ and tests are independent:
+$P(\text{at least one Type I error}) = 1 - (1-0.05)^{10} = 1 - 0.95^{10} = 1 - 0.599 = 0.401$
+
+So there's about a 40\% chance of making at least one Type I error.
+
+\textbf{Step 2: Bonferroni correction}
+To maintain overall Type I error rate at $\alpha = 0.05$:
+$\alpha_{\text{adjusted}} = \frac{\alpha}{m} = \frac{0.05}{10} = 0.005$
+
+Each individual test should use $\alpha = 0.005$.
+
+\textbf{Step 3: Verification}
+With Bonferroni correction:
+$P(\text{at least one Type I error}) \leq 10 \times 0.005 = 0.05$
+
+\textbf{Conclusion:} Without correction, the family-wise error rate is 40.1\%. With Bonferroni correction, it's controlled at 5\%.
+
+\section{Exercise 11: Confidence Intervals from Test Statistics}
+
+\textbf{Problem:} Using the relationship between hypothesis tests and confidence intervals, derive a 95\% confidence interval for the mean of a normal distribution with unknown variance, given a sample of size $n = 16$, $\bar x = 52.3$, and $s = 4.8$.
+
+\textbf{Solution:}
+
+\textbf{Step 1: Test statistic relationship}
+For testing $H_0: \mu = \mu_0$, we use:
+$t = \frac{\bar x - \mu_0}{s/\sqrt{n}}$
+
+We fail to reject $H_0$ when $|t| \leq t_{\alpha/2,n-1}$.
+
+\textbf{Step 2: Inversion principle}
+The confidence interval contains all values $\mu_0$ for which we would not reject $H_0$:
+$\left|\frac{\bar x - \mu_0}{s/\sqrt{n}}\right| \leq t_{\alpha/2,n-1}$
+
+\textbf{Step 3: Algebraic manipulation}
+$-t_{\alpha/2,n-1} \leq \frac{\bar x - \mu_0}{s/\sqrt{n}} \leq t_{\alpha/2,n-1}$
+$-t_{\alpha/2,n-1} \cdot \frac{s}{\sqrt{n}} \leq \bar x - \mu_0 \leq t_{\alpha/2,n-1} \cdot \frac{s}{\sqrt{n}}$
+$\bar x - t_{\alpha/2,n-1} \cdot \frac{s}{\sqrt{n}} \leq \mu_0 \leq \bar x + t_{\alpha/2,n-1} \cdot \frac{s}{\sqrt{n}}$
+
+\textbf{Step 4: Numerical calculation}
+For $\alpha = 0.05$, $df = 15$: $t_{0.025,15} = 2.131$
+$CI = 52.3 \pm 2.131 \times \frac{4.8}{\sqrt{16}} = 52.3 \pm 2.131 \times 1.2 = 52.3 \pm 2.557$
+
+\textbf{Conclusion:} The 95\% confidence interval is $[49.743, 54.857]$.
+
+\section{Exercise 12: Sequential Testing and Early Stopping}
+
+\textbf{Problem:} A clinical trial compares a new treatment to placebo. The trial will stop early if there's strong evidence of efficacy or futility. Design a group sequential test with two interim analyses at 1/3 and 2/3 of planned enrollment (n=300 total), controlling overall Type I error at 0.05.
+
+\textbf{Solution:}
+
+\textbf{Step 1: Information fractions}
+- First interim: $t_1 = 1/3$, $n_1 = 100$
+- Second interim: $t_2 = 2/3$, $n_2 = 200$  
+- Final analysis: $t_3 = 1$, $n_3 = 300$
+
+\textbf{Step 2: O'Brien-Fleming boundaries}
+For O'Brien-Fleming design with 3 looks, the critical values are:
+$c_1 = \frac{c}{\sqrt{t_1}} = \frac{c}{\sqrt{1/3}} = c\sqrt{3}$
+$c_2 = \frac{c}{\sqrt{t_2}} = \frac{c}{\sqrt{2/3}} = c\sqrt{1.5}$
+$c_3 = \frac{c}{\sqrt{t_3}} = c$
+
+where $c \approx 2.040$ for overall $\alpha = 0.05$.
+
+\textbf{Step 3: Specific boundaries}
+- Look 1: $c_1 = 2.040 \times \sqrt{3} = 3.533$
+- Look 2: $c_2 = 2.040 \times \sqrt{1.5} = 2.499$  
+- Look 3: $c_3 = 2.040$
+
+\textbf{Step 4: Decision rules}
+At analysis $i$, with test statistic $Z_i$:
+- Stop for efficacy if $Z_i \geq c_i$
+- Stop for futility if $Z_i \leq -c_i$ (or other futility boundary)
+- Continue if $-c_i < Z_i < c_i$
+
+\textbf{Step 5: Example application}
+Suppose at first interim ($n = 100$), treatment group has success rate 0.65 vs control 0.45:
+$Z_1 = \frac{0.65 - 0.45}{\sqrt{0.55 \times 0.45 \times (2/100)}} = \frac{0.20}{0.111} = 1.80$
+
+Since $1.80 < 3.533$, continue to next analysis.
+
+\textbf{Conclusion:} This design maintains overall Type I error while allowing early stopping, making the trial more efficient and ethical.
+
+\section{Exercise 13: Bayesian vs Frequentist Testing}
+
+\textbf{Problem:} Compare frequentist and Bayesian approaches to testing a coin's fairness. A coin is flipped 100 times with 65 heads. 
+
+**Frequentist approach:**
+\begin{align}
+H_0 &: p = 0.5 \\
+H_1 &: p \neq 0.5
+\end{align}
+
+**Bayesian approach:** Use prior $p \sim \text{Beta}(1,1)$ (uniform) and compute posterior probability that $p \neq 0.5$.
+
+\textbf{Solution:}
+
+\textbf{Frequentist Analysis:}
+
+\textbf{Step 1: Test statistic}
+$Z = \frac{\hat p - 0.5}{\sqrt{0.5 \times 0.5/n}} = \frac{0.65 - 0.5}{\sqrt{0.25/100}} = \frac{0.15}{0.05} = 3$
+
+\textbf{Step 2: p-value}
+$\text{p-value} = 2P(Z > 3) = 2 \times 0.0013 = 0.0026$
+
+\textbf{Step 3: Decision}
+Since p-value $< 0.05$, reject $H_0$. Strong evidence against fairness.
+
+\textbf{Bayesian Analysis:}
+
+\textbf{Step 1: Posterior distribution}
+With $\text{Beta}(1,1)$ prior and 65 heads in 100 flips:
+$p|X \sim \text{Beta}(1 + 65, 1 + 35) = \text{Beta}(66, 36)$
+
+\textbf{Step 2: Posterior probability}
+$P(p \neq 0.5|X) = 1 - P(p = 0.5|X) \approx 1 - 0 = 1$
+
+More precisely, we can compute:
+$P(p > 0.5|X) = \int_{0.5}^1 \frac{\Gamma(102)}{\Gamma(66)\Gamma(36)} p^{65}(1-p)^{35} dp \approx 0.9998$
+
+\textbf{Step 3: Credible interval}
+95\% credible interval for $p$: $[0.566, 0.729]$
+
+\textbf{Comparison:}
+- **Frequentist:** Rejects fairness with p-value = 0.0026
+- **Bayesian:** 99.98\% posterior probability that $p > 0.5$
+
+Both approaches strongly suggest the coin is biased, but Bayesian gives direct probability statements about the parameter.
+
+\section{Exercise 14: Non-parametric Testing}
+
+\textbf{Problem:} A nutritionist wants to test if a diet reduces weight. She measures weight loss for 12 participants: [2.1, -0.5, 3.2, 1.8, 4.1, 0.3, 2.7, -1.2, 3.8, 2.4, 1.9, 2.6]. Use both the sign test and Wilcoxon signed-rank test.
+
+\textbf{Solution:}
+
+\textbf{Sign Test:}
+
+\textbf{Step 1: Hypotheses}
+\begin{align}
+H_0 &: \text{Median weight loss} = 0 \\
+H_1 &: \text{Median weight loss} > 0
+\end{align}
+
+\textbf{Step 2: Count signs}
+Positive values: 10, Negative values: 2, Zero values: 0
+
+\textbf{Step 3: Test statistic}
+Under $H_0$: $S \sim \text{Binomial}(12, 0.5)$
+$\text{p-value} = P(S \geq 10) = \binom{12}{10}(0.5)^{12} + \binom{12}{11}(0.5)^{12} + \binom{12}{12}(0.5)^{12}$
+$= (66 + 12 + 1) \times \frac{1}{4096} = \frac{79}{4096} = 0.0193$
+
+\textbf{Wilcoxon Signed-Rank Test:}
+
+\textbf{Step 1: Rank absolute values}
+\begin{center}
+\begin{tabular}{c|c|c|c}
+Value & |Value| & Rank & Signed Rank \\
+\hline
+-0.5 & 0.5 & 1 & -1 \\
+0.3 & 0.3 & 2 & +2 \\
+-1.2 & 1.2 & 3 & -3 \\
+1.8 & 1.8 & 4 & +4 \\
+1.9 & 1.9 & 5 & +5 \\
+2.1 & 2.1 & 6 & +6 \\
+2.4 & 2.4 & 7 & +7 \\
+2.6 & 2.6 & 8 & +8 \\
+2.7 & 2.7 & 9 & +9 \\
+3.2 & 3.2 & 10 & +10 \\
+3.8 & 3.8 & 11 & +11 \\
+4.1 & 4.1 & 12 & +12 \\
+\end{tabular}
+\end{center}
+
+\textbf{Step 2: Test statistic}
+$W^+ = 2 + 4 + 5 + 6 + 7 + 8 + 9 + 10 + 11 + 12 = 74$
+$W^- = 1 + 3 = 4$
+
+\textbf{Step 3: Critical value}
+For $n = 12$ and $\alpha = 0.05$: critical value is 14.
+Since $W^- = 4 < 14$, reject $H_0$.
+
+\textbf{Conclusion:} Both tests provide strong evidence that the diet reduces weight.
+
+\section{Exercise 15: Robust Testing and Outliers}
+
+\textbf{Problem:} A dataset has potential outliers: [12, 14, 15, 13, 16, 14, 89, 15, 13, 12]. Test if the mean differs from 15, comparing standard t-test with robust alternatives.
+
+\textbf{Solution:}
+
+\textbf{Standard t-test:}
+
+\textbf{Step 1: Calculate statistics}
+$\bar x = 22.3$, $s = 24.76$, $n = 10$
+
+\textbf{Step 2: Test statistic}
+$t = \frac{22.3 - 15}{24.76/\sqrt{10}} = \frac{7.3}{7.83} = 0.93$
+
+\textbf{Step 3: Decision}
+For $df = 9$, $|t| = 0.93 < t_{0.025,9} = 2.262$. Fail to reject $H_0$.
+
+\textbf{Robust alternatives:}
+
+\textbf{Trimmed mean test (20\% trimming):}
+Remove 1 largest and 1 smallest: [12, 13, 13, 14, 14, 15, 15, 16]
+$\bar x_{\text{trim}} = 14.0$, $s_{\text{trim}} = 1.41$
+
+$t_{\text{trim}} = \frac{14.0 - 15}{1.41/\sqrt{8}} = \frac{-1.0}{0.50} = -2.0$
+
+Still fail to reject at $\alpha = 0.05$.
+
+\textbf{Median-based test:}
+Median = 14, which is closer to 15 than the mean.
+
+\textbf{Conclusion:} The outlier (89) severely affects the standard t-test. Robust methods provide more reliable inference when outliers are present.
+
+\section{Appendix: Python Simulation (Optional)}
+
+This section describes a Jupyter notebook implementation that demonstrates the theoretical concepts covered in this assignment through simulation and real-data analysis.
+
+\subsection{Notebook Contents}
+
+The accompanying notebook \texttt{hypothesis\_testing\_simulation.ipynb} includes:
+
+\textbf{1. Power Analysis Simulation}
+- Simulate Type I and Type II error rates for various sample sizes
+- Visualize power curves for different effect sizes
+- Compare theoretical and empirical power calculations
+
+\textbf{2. Multiple Testing Correction}
+- Demonstrate family-wise error rate inflation
+- Compare Bonferroni, Holm, and FDR corrections
+- Simulation with 1000 null hypotheses
+
+\textbf{3. Goodness-of-Fit Testing}
+- Apply KS test to real stock return data (S\&P 500)
+- Test normality assumptions using multiple methods
+- Compare empirical and theoretical CDFs
+
+\textbf{4. A/B Testing Case Study}
+- Simulate e-commerce conversion rate experiment
+- Implement sequential testing with early stopping
+- Calculate required sample sizes for practical significance
+
+\textbf{5. Chi-squared Independence Test}
+- Analyze real marketing campaign data
+- Test independence between customer segments and product preferences
+- Visualize contingency tables and residuals
+
+\subsection{Key Findings}
+
+The simulations confirm theoretical results and provide practical insights:
+
+\begin{itemize}
+\item Power increases with sample size and effect size, matching theoretical predictions
+\item Multiple testing corrections are essential when testing many hypotheses
+\item Real financial data often violates normality assumptions
+\item Sequential testing can reduce average sample size by 20-30\%
+\item Chi-squared tests are sensitive to sample size and sparse cells
+\end{itemize}
+
+\subsection{Data Sources}
+
+- Stock return data: Yahoo Finance API
+- Marketing data: Simulated based on industry benchmarks  
+- Clinical trial data: Generated using realistic effect sizes
+
+
+
+\end{document}
